@@ -37,7 +37,7 @@ export default function SliderControl({
         max={max}
         step={step}
         onValueChange={(values) => onChange(values[0])}
-        className="w-full [&_[role=slider]]:bg-gradient-to-r [&_[role=slider]]:from-purple-600 [&_[role=slider]]:to-pink-600 [&_[role=slider]]:border-0"
+        className="w-full"
         data-testid={`slider-${testId}`}
       />
     </div>

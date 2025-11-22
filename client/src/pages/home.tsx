@@ -19,13 +19,15 @@ export default function Home() {
             concepts through hands-on visualizations and guided practice.
           </p>
           <Link href="/linear-regression">
-            <Button
-              size="lg"
-              className="bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg px-8 py-6 text-lg"
-              data-testid="button-get-started"
-            >
-              Get Started with Linear Regression
-            </Button>
+            <a data-testid="link-get-started">
+              <Button
+                size="lg"
+                variant="default"
+                data-testid="button-get-started"
+              >
+                Get Started with Linear Regression
+              </Button>
+            </a>
           </Link>
         </section>
 

@@ -55,7 +55,7 @@ export default function LinearRegression() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <main className="container mx-auto max-w-4xl px-6 py-8 space-y-8">
+      <main className="container mx-auto max-w-4xl px-4 sm:px-6 py-8 space-y-8">
         <div className="space-y-4">
           <Breadcrumb
             items={[
@@ -130,7 +130,9 @@ export default function LinearRegression() {
                 relationship.
               </p>
 
-              <GraphContainer title="Relationship Between Study Hours and Exam Scores" />
+              <div className="grid gap-6 md:grid-cols-1">
+                <GraphContainer title="Relationship Between Study Hours and Exam Scores" />
+              </div>
 
               <p className="text-sm text-muted-foreground" data-testid="text-graph-explanation">
                 In the graph above, each point represents a student's study hours
@@ -151,7 +153,9 @@ export default function LinearRegression() {
                 regression line:
               </p>
 
-              <GraphContainer title="Adjust the Intercept and Slope to Fit the Data" />
+              <div className="grid gap-6 md:grid-cols-1">
+                <GraphContainer title="Adjust the Intercept and Slope to Fit the Data" />
+              </div>
             </div>
           </div>
         </ContentCard>
@@ -181,15 +185,15 @@ export default function LinearRegression() {
                     Dataset for Model:
                   </label>
                   <Select value={dataset} onValueChange={setDataset}>
-                    <SelectTrigger data-testid="select-dataset">
-                      <SelectValue />
+                    <SelectTrigger data-testid="select-dataset-trigger">
+                      <SelectValue data-testid="select-dataset-value" />
                     </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="sales-revenue">Sales Revenue</SelectItem>
-                      <SelectItem value="salary-experience">
+                    <SelectContent data-testid="select-dataset-content">
+                      <SelectItem value="sales-revenue" data-testid="select-option-sales-revenue">Sales Revenue</SelectItem>
+                      <SelectItem value="salary-experience" data-testid="select-option-salary-experience">
                         Salary vs Experience
                       </SelectItem>
-                      <SelectItem value="house-prices">House Prices</SelectItem>
+                      <SelectItem value="house-prices" data-testid="select-option-house-prices">House Prices</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -218,14 +222,16 @@ export default function LinearRegression() {
               <div className="flex flex-wrap gap-4 justify-end">
                 <Button
                   onClick={handleBuildModel}
-                  className="bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg px-8"
+                  variant="default"
+                  size="default"
                   data-testid="button-build-model"
                 >
                   Build Model
                 </Button>
                 <Button
                   onClick={handleResetModel}
-                  className="bg-gradient-to-r from-red-500 to-rose-600 text-white shadow-lg px-8"
+                  variant="destructive"
+                  size="default"
                   data-testid="button-reset-model"
                 >
                   Reset

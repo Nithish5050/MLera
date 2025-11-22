@@ -49,16 +49,17 @@ export default function Navbar() {
               onClick={toggleTheme}
               data-testid="button-theme-toggle"
               className="rounded-lg"
+              aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
             >
               {theme === "light" ? (
-                <Moon className="h-5 w-5" />
+                <Moon className="h-5 w-5" data-testid="icon-moon" />
               ) : (
-                <Sun className="h-5 w-5" />
+                <Sun className="h-5 w-5" data-testid="icon-sun" />
               )}
             </Button>
             <Avatar className="h-10 w-10" data-testid="avatar-user">
-              <AvatarImage src="https://api.dicebear.com/7.x/avataaars/svg?seed=MLera" />
-              <AvatarFallback>ML</AvatarFallback>
+              <AvatarImage src="https://api.dicebear.com/7.x/avataaars/svg?seed=MLera" alt="User avatar" />
+              <AvatarFallback data-testid="avatar-fallback">ML</AvatarFallback>
             </Avatar>
           </div>
         </div>
