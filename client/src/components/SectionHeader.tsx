@@ -10,7 +10,7 @@ export default function SectionHeader({
   variant = "primary",
 }: SectionHeaderProps) {
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center gap-4" data-testid={`container-section-header-${number}`}>
       <div
         className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-sm font-bold text-white shadow-lg`}
         data-testid={`badge-section-${number}`}

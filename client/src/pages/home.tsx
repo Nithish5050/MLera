@@ -9,7 +9,7 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <main className="container mx-auto max-w-6xl px-6 py-12 space-y-16">
+      <main className="container mx-auto max-w-6xl px-4 sm:px-6 py-12 space-y-16">
         <section className="text-center space-y-6">
           <h1 className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-5xl font-bold text-transparent md:text-6xl lg:text-7xl" data-testid="heading-hero">
             Master Machine Learning
@@ -18,17 +18,19 @@ export default function Home() {
             Interactive learning platform designed to help you understand complex ML
             concepts through hands-on visualizations and guided practice.
           </p>
-          <Link href="/linear-regression">
-            <a data-testid="link-get-started">
-              <Button
-                size="lg"
-                variant="default"
-                data-testid="button-get-started"
-              >
-                Get Started with Linear Regression
-              </Button>
-            </a>
-          </Link>
+          <div>
+            <Link href="/linear-regression">
+              <a data-testid="link-get-started">
+                <Button
+                  size="lg"
+                  variant="default"
+                  data-testid="button-get-started"
+                >
+                  Get Started with Linear Regression
+                </Button>
+              </a>
+            </Link>
+          </div>
         </section>
 
         <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">

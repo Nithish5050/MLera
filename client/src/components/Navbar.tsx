@@ -21,8 +21,8 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-6">
         <div className="flex h-16 items-center justify-between">
-          <Link href="/" data-testid="link-home">
-            <a className="flex items-center gap-2 hover-elevate active-elevate-2 rounded-lg px-3 py-2 -ml-3">
+          <Link href="/">
+            <a className="flex items-center gap-2 hover-elevate active-elevate-2 rounded-lg px-3 py-2 -ml-3" data-testid="link-home">
               <div className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
                 <span className="text-2xl font-bold">MLera</span>
               </div>

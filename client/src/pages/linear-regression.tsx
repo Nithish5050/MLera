@@ -55,7 +55,7 @@ export default function LinearRegression() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <main className="container mx-auto max-w-4xl px-4 sm:px-6 py-8 space-y-8">
+      <main className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         <div className="space-y-4">
           <Breadcrumb
             items={[
@@ -70,20 +70,23 @@ export default function LinearRegression() {
             Introduction to Linear Regression
           </h1>
 
-          <div className="flex items-center justify-between">
-            <ProgressBar current={2} total={5} />
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="w-full sm:flex-1">
+              <ProgressBar current={2} total={5} />
+            </div>
             <Button
               variant="outline"
-              className="gap-2"
+              size="default"
+              className="gap-2 w-full sm:w-auto"
               data-testid="button-previous-module"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-4 w-4" data-testid="icon-chevron-left" />
               Previous
             </Button>
           </div>
         </div>
 
-        <ContentCard>
+        <ContentCard testId="card-section-1">
           <div className="space-y-6">
             <SectionHeader number={1} title="What is Linear Regression?" />
             <div className="space-y-4 pl-12">
@@ -118,7 +121,7 @@ export default function LinearRegression() {
           </div>
         </ContentCard>
 
-        <ContentCard>
+        <ContentCard testId="card-section-3">
           <div className="space-y-6">
             <SectionHeader number={3} title="Intuition behind LR" />
             <div className="space-y-4 pl-12">
@@ -130,9 +133,7 @@ export default function LinearRegression() {
                 relationship.
               </p>
 
-              <div className="grid gap-6 md:grid-cols-1">
-                <GraphContainer title="Relationship Between Study Hours and Exam Scores" />
-              </div>
+              <GraphContainer title="Relationship Between Study Hours and Exam Scores" />
 
               <p className="text-sm text-muted-foreground" data-testid="text-graph-explanation">
                 In the graph above, each point represents a student's study hours
@@ -144,7 +145,7 @@ export default function LinearRegression() {
           </div>
         </ContentCard>
 
-        <ContentCard>
+        <ContentCard testId="card-section-7">
           <div className="space-y-6">
             <SectionHeader number={7} title="Visual Representation" />
             <div className="space-y-6 pl-12">
@@ -153,14 +154,12 @@ export default function LinearRegression() {
                 regression line:
               </p>
 
-              <div className="grid gap-6 md:grid-cols-1">
-                <GraphContainer title="Adjust the Intercept and Slope to Fit the Data" />
-              </div>
+              <GraphContainer title="Adjust the Intercept and Slope to Fit the Data" />
             </div>
           </div>
         </ContentCard>
 
-        <ContentCard>
+        <ContentCard testId="card-section-9">
           <div className="space-y-6">
             <SectionHeader number={9} title="Choose the Hyperparameters" />
             <div className="space-y-6 pl-12">
@@ -242,7 +241,7 @@ export default function LinearRegression() {
         </ContentCard>
 
         {modelBuilt && (
-          <ContentCard>
+          <ContentCard testId="card-section-4">
             <div className="space-y-6">
               <SectionHeader number={4} title="Model's Growth" />
               <div className="space-y-6 pl-12">
