@@ -1,18 +1,32 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
-import { z } from "zod";
+// Linear Regression Types
+export interface DataPoint {
+  x: number;
+  y: number;
+}
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
-});
+export interface Dataset {
+  name: string;
+  data: DataPoint[];
+  description: string;
+}
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
-});
+export interface TrainingParams {
+  learningRate: number;
+  iterations: number;
+  datasetName: string;
+}
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export interface ModelState {
+  theta0: number;
+  theta1: number;
+  cost: number;
+  iteration: number;
+}
+
+export interface TrainingResult {
+  history: ModelState[];
+  finalTheta0: number;
+  finalTheta1: number;
+  finalCost: number;
+  dataset: DataPoint[];
+}
